@@ -1,5 +1,7 @@
 # Global View
 
+[**View live demo**](https://global-view-ten.vercel.app/)
+
 A Next.js 16.5.1 / React / TypeScript portfolio project with a real CesiumJS globe. Rotate, zoom from space to street scale, switch to 2D or street imagery, search countries/cities/places, inspect a clicked coordinate, and save places locally.
 
 ![Global View — interactive 3D Earth with place search, satellite imagery and glass panels](docs/images/global-view.png)
