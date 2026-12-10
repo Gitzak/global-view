@@ -1,0 +1,9 @@
+# Data provenance
+
+`search-index.json` is a compact display/search index of the same Natural Earth country label points and the 1:110m populated-places dataset documented in `public/earth/NOTICE.md`. It contains country/major-city names, country codes and coordinates for immediate suggestions. External GeoNames search expands coverage; local suggestions are not a claim of complete address coverage.
+
+`countries.json` contains a reduced geometry/label-coordinate extract of Natural Earth admin-0 1:50m, retrieved 2026-12-09 from https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson. Natural Earth data is public domain: https://www.naturalearthdata.com/about/terms-of-use/. Generalized boundaries are unsuitable for surveying or precise coastal/border determinations. Interpret disputed territories according to the source dataset.
+
+`country-facts.json` is a derivative database of mledoze/countries, retrieved 2026-12-09 from https://github.com/mledoze/countries/blob/master/countries.json. It contains selected country names, capitals, regions, languages, currency codes, area and flag characters. Contains information from mledoze/countries, made available under the Open Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/. This derivative database is also available under ODbL 1.0; the complete license is in `COUNTRY-DATA-LICENSE.txt`. Flag emblems retain their individual rights. Snapshot metadata can age and should be refreshed when maintaining this project.
+
+Population values are requested at runtime from the World Bank indicator SP.POP.TOTL. The observation year is displayed, and no population is fabricated when unavailable. World Bank open data terms: https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets.

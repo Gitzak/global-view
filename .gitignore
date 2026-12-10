@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+public/cesium/
+.env*
+!.env.example
+output/
+.playwright-cli/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,214 @@
+/* Let the map sit behind the controls, with a clear boundary at the app chrome. */
+.atlas-app {
+  --glass-background: rgba(14, 32, 62, .64);
+  --glass-border: rgba(185, 218, 247, .22);
+  --glass-shadow: 0 12px 36px rgba(3, 12, 30, .18);
+}
+
+.info-panel,
+.search-results,
+.layers-popover {
+  background: var(--glass-background);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, .06);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
+}
+
+.controls-row > button,
+.view-switch {
+  background: rgba(18, 38, 70, .64);
+  border-color: var(--glass-border);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.utility-controls {
+  padding: 7px 9px;
+  border-radius: 5px;
+  background: rgba(14, 32, 62, .66);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.search-results,
+.layers-popover {
+  /* More tint keeps dense text readable even over pale satellite imagery. */
+  background: rgba(14, 32, 62, .88);
+}
+
+@media (min-width: 761px) {
+  .atlas-app {
+    --header-height: 100px;
+    --footer-height: 55px;
+    min-height: 640px;
+  }
+
+  .globe-canvas {
+    inset: var(--header-height) 0 var(--footer-height);
+    width: 100%;
+    height: auto;
+  }
+
+  .topbar {
+    height: var(--header-height);
+    margin: 0 32px;
+  }
+
+  .footer {
+    left: 32px;
+    right: 32px;
+    margin: 0;
+    height: var(--footer-height);
+  }
+
+  .left-panel {
+    top: calc(var(--header-height) + 24px);
+    left: 32px;
+    width: 360px;
+    max-height: calc(100% - var(--header-height) - var(--footer-height) - 165px);
+    padding: 22px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #a7c9e43d transparent;
+    border: 1px solid var(--glass-border);
+    border-radius: 9px;
+    background: var(--glass-background);
+    box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, .06);
+    -webkit-backdrop-filter: blur(22px) saturate(135%);
+    backdrop-filter: blur(22px) saturate(135%);
+    pointer-events: auto;
+  }
+
+  .left-panel h1 { font-size: 31px; margin-top: 17px; }
+  .left-panel .intro { font-size: 13px; line-height: 1.8; margin-bottom: 22px; }
+  .left-panel .discover-title { margin-top: 25px; }
+  .left-panel .destination-list { max-height: none; overflow: visible; }
+  .left-panel .destination { padding: 10px 0; }
+  .left-panel .explorer-note { display: none; }
+  .left-panel .searchbox { background: rgba(16, 39, 70, .52); }
+
+  .info-panel,
+  .info-panel:not(.has-selection),
+  .info-panel.has-selection {
+    top: calc(var(--header-height) + 24px);
+    right: 32px;
+    width: 290px;
+    max-height: calc(100% - var(--header-height) - var(--footer-height) - 200px);
+  }
+
+  .map-bottom { left: 32px; right: 32px; bottom: 106px; }
+  .camera-coordinates {
+    padding: 11px 14px;
+    border: 1px solid var(--glass-border);
+    border-radius: 6px;
+    background: var(--glass-background);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  .map-controls { right: 32px; bottom: 84px; }
+  .cesium-viewer-bottom { left: 32px !important; bottom: 8px !important; }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .left-panel { left: 20px; width: 300px; padding: 18px; }
+  .left-panel h1 { font-size: 27px; }
+  .info-panel, .info-panel:not(.has-selection), .info-panel.has-selection { right: 20px; width: 245px; }
+  .map-controls { right: 20px; }
+}
+
+@media (max-width: 760px) {
+  .brand { font-size: 20px; }
+  .topbar nav { gap: 12px; }
+  .topbar nav button { white-space: nowrap; }
+  .left-panel .destination-list {
+    padding: 3px 14px;
+    border: 1px solid var(--glass-border);
+    border-radius: 7px;
+    background: var(--glass-background);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .info-panel {
+    max-height: 70svh;
+    /* Avoid oversized blur layers on long, vertically scrolling mobile cards. */
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .map-controls .view-switch { top: -41px; bottom: auto; }
+  .map-bottom { top: 704px; }
+  .camera-coordinates {
+    padding: 8px;
+    border: 1px solid var(--glass-border);
+    border-radius: 5px;
+    background: var(--glass-background);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .left-panel, .info-panel, .search-results, .layers-popover { --glass-background: rgba(14, 32, 62, .94); }
+}
+
+.destination-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.destination-item:last-child { border-bottom: 0; }
+.destination-item .destination,
+.destination-item .saved-place {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.destination-item .saved-place > span { min-width: 0; }
+.destination-item .saved-place strong { overflow-wrap: anywhere; }
+.destination-item:hover .destination-arrow { color: var(--accent); }
+.place-thumbnail {
+  position: relative;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid rgba(180, 211, 237, .16);
+  background: #132a47;
+}
+.photo-select {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  color: #a4c4de;
+}
+.photo-select img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo-credit {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(7, 19, 35, .78);
+  color: #fff;
+}
+.photo-credit:hover { background: #183e79; color: #fff; }
+.photo-credit:focus-visible { outline-offset: -2px; }
+@media (max-width: 760px) {
+  .place-thumbnail { flex-basis: 56px; width: 56px; height: 62px; }
+  .destination-item { gap: 12px; }
+}
+@media (min-width: 761px) and (max-height: 900px) {
+  .left-panel .intro { font-size: 12px; }
+  .left-panel .discover-title { margin-top: 20px; }
+  .left-panel h1 { margin-bottom: 14px; }
+}

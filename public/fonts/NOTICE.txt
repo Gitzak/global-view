@@ -1,0 +1,11 @@
+Now by Alfredo Marco Pradil / Hanken Design Co.
+https://hanken.co/products/now
+
+Now-Regular.woff and Now-Bold.woff are unmodified webfont files, sourced from:
+https://fonts.cdnfonts.com/css/now
+
+Now is distributed under the SIL Open Font License 1.1:
+https://openfontlicense.org/open-font-license-official-text/
+
+The included OFL-FAQ.txt is from the font's original distribution at:
+https://www.1001fonts.com/download/now.zip
